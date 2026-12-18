@@ -15,7 +15,7 @@
   margin-left: auto;
   font-size: .9375rem;
 }
-.site-footer__links a { font-weight: 600; text-decoration: none; color: var(--white); }
+.site-footer__links a { font-weight: 600; text-decoration: none; color: var(--white); overflow-wrap: anywhere; }
 .site-footer__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-footer__links .icon { color: var(--yellow); }
 .site-footer__legal {

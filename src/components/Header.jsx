@@ -75,7 +75,12 @@ export default function Header() {
           </div>
         </nav>
 
-        <CotacaoLink className="btn btn--sm site-header__cta" />
+        {/* Em celulares estreitos o botão mostra só "Cotação"; o nome completo
+            continua para leitores de tela. */}
+        <CotacaoLink className="btn btn--sm site-header__cta">
+          <span className="site-header__cta-longo">Solicitar cotação</span>
+          <span className="site-header__cta-curto" aria-hidden="true">Cotação</span>
+        </CotacaoLink>
       </div>
     </header>
   );

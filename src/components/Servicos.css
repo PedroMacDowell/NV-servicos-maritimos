@@ -42,7 +42,7 @@
   .service__cta { grid-column: 6 / -1; justify-self: start; margin-top: 1rem; }
 }
 @media (max-width: 680px) {
-  .service { grid-template-columns: 1fr; }
+  .service { grid-template-columns: minmax(0, 1fr); }
   .service__name, .service__text, .service__cta { grid-column: 1; }
   .service__text { margin-top: .6rem; }
 }

@@ -142,13 +142,13 @@
   .vessel__info { grid-column: 8 / span 5; }
 }
 @media (max-width: 860px) {
-  .fleet__head { grid-template-columns: 1fr; }
+  .fleet__head { grid-template-columns: minmax(0, 1fr); }
   .fleet__head h2, .fleet__head p { grid-column: 1; }
-  .vessel { grid-template-columns: 1fr; max-width: 40rem; }
+  .vessel { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
   .vessel__media, .vessel__info { grid-column: 1; }
 }
 @media (max-width: 420px) {
   .vessel__thumbs { gap: .35rem; }
-  .vessel__more div { grid-template-columns: 1fr; gap: .15rem; }
+  .vessel__more div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
   .vessel__cta { width: 100%; }
 }
