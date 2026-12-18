@@ -1,0 +1,154 @@
+/* Frota em azul-marinho: cada embarcação ocupa a largura toda, com as
+   fotos à esquerda e a ficha à direita, na mesma posição nas duas, para
+   comparar os números de relance. */
+.fleet__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 1.25rem;
+  align-items: end;
+}
+.fleet__head h2 { grid-column: 1 / span 6; max-width: 14ch; }
+.fleet__head p { grid-column: 8 / span 5; color: var(--on-dark-soft); }
+
+.fleet__list {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}
+
+.vessel {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 2rem;
+  align-items: start;
+}
+.vessel__media { grid-column: 1 / span 7; }
+.vessel__info { grid-column: 9 / span 4; }
+
+/* Foto principal: abre a galeria em tela cheia */
+.vessel__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0; border: 0; margin: 0;
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+.vessel__photo img { width: 100%; height: 100%; object-fit: cover; }
+.vessel__photo.is-portrait img { object-fit: contain; }
+.vessel__photo:focus-visible { outline-offset: -4px; }
+.vessel__zoom {
+  position: absolute; right: 1rem; bottom: 1rem;
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 0 0 1px var(--rule-dark);
+  transition: background-color .15s ease, color .15s ease;
+}
+.vessel__zoom svg { width: 1.15rem; height: 1.15rem; }
+.vessel__photo:hover .vessel__zoom { background: var(--yellow); color: var(--navy); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vessel__photo img { animation: vessel-swap .35s ease both; }
+  @keyframes vessel-swap { from { opacity: .35; } to { opacity: 1; } }
+}
+
+.vessel__thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.vessel__thumbs button {
+  position: relative;
+  padding: 0; border: 0; margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--navy-deep);
+  cursor: pointer;
+}
+.vessel__thumbs img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: .5;
+  transition: opacity .15s ease;
+}
+.vessel__thumbs button:hover img,
+.vessel__thumbs button[aria-pressed="true"] img { opacity: 1; }
+.vessel__thumbs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 4px;
+  background: var(--yellow);
+}
+
+/* Ficha técnica */
+.vessel__name { margin: 0; }
+/* As marcas NV-I e NV-II vêm em azul; aqui, em branco sobre o marinho */
+.vessel__name img {
+  height: clamp(2.75rem, 4.5vw, 3.75rem);
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.vessel__key {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+}
+.vessel__key div {
+  padding-block: 1rem 1.1rem;
+  border-top: 1px solid var(--rule-dark);
+}
+.vessel__key dt,
+.vessel__more dt {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--on-dark-soft);
+}
+.vessel__key dd {
+  margin-top: .3rem;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.vessel__more {
+  display: grid;
+  border-top: 1px solid var(--rule-dark);
+}
+.vessel__more div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding-block: .8rem;
+  border-bottom: 1px solid var(--rule-dark);
+}
+.vessel__more dd { font-weight: 700; }
+
+.vessel__cta { margin-top: clamp(1.75rem, 3vw, 2.25rem); }
+
+@media (max-width: 1100px) {
+  .vessel__media { grid-column: 1 / span 7; }
+  .vessel__info { grid-column: 8 / span 5; }
+}
+@media (max-width: 860px) {
+  .fleet__head { grid-template-columns: 1fr; }
+  .fleet__head h2, .fleet__head p { grid-column: 1; }
+  .vessel { grid-template-columns: 1fr; max-width: 40rem; }
+  .vessel__media, .vessel__info { grid-column: 1; }
+}
+@media (max-width: 420px) {
+  .vessel__thumbs { gap: .35rem; }
+  .vessel__more div { grid-template-columns: 1fr; gap: .15rem; }
+  .vessel__cta { width: 100%; }
+}

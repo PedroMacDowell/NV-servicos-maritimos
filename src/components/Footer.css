@@ -1,0 +1,29 @@
+/* Rodapé em uma linha: logo, e-mail, Instagram e direitos */
+.site-footer { background: var(--navy-deep); }
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  padding-block: 2rem;
+}
+.site-footer__logo { width: 9.5rem; }
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  margin-left: auto;
+  font-size: .9375rem;
+}
+.site-footer__links a { font-weight: 600; text-decoration: none; color: var(--white); }
+.site-footer__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer__links .icon { color: var(--yellow); }
+.site-footer__legal {
+  font-size: .8125rem;
+  color: rgba(255, 255, 255, .62);
+}
+
+@media (max-width: 760px) {
+  .site-footer__inner { flex-direction: column; align-items: flex-start; }
+  .site-footer__links { margin-left: 0; flex-direction: column; }
+}
